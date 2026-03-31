@@ -95,20 +95,12 @@ const CategoryFilter = ({ current, onSelect }) => (
   </div>
 );
 
-const PostCard = ({ post }) => {
-  const [liked, setLiked] = useState(post.liked);
-  const [likeCount, setLikeCount] = useState(post.likes);
+const PostCard = ({ post, onToggleLike }) => {
   const [animating, setAnimating] = useState(false);
 
-  const toggleLike = () => {
+  const handleLike = () => {
     setAnimating(true);
-    if (!liked) {
-      setLiked(true);
-      setLikeCount(prev => prev + 1);
-    } else {
-      setLiked(false);
-      setLikeCount(prev => prev - 1);
-    }
+    onToggleLike(post.id);
     setTimeout(() => setAnimating(false), 300);
   };
 
@@ -134,15 +126,15 @@ const PostCard = ({ post }) => {
 
       <footer className="post-actions">
         <button 
-          className={`action-btn ${liked ? 'active' : ''} ${animating ? 'animate-pop' : ''}`}
-          onClick={toggleLike}
+          className={`action-btn ${post.liked ? 'active' : ''} ${animating ? 'animate-pop' : ''}`}
+          onClick={handleLike}
         >
           <Heart 
             size={20} 
-            fill={liked ? "#FF0000" : "none"} 
-            stroke={liked ? "#FF0000" : "currentColor"} 
+            fill={post.liked ? "#FF0000" : "none"} 
+            stroke={post.liked ? "#FF0000" : "currentColor"} 
           />
-          <span>{likeCount}</span>
+          <span>{post.likes}</span>
         </button>
         <button className="action-btn">
           <MessageCircle size={20} />
@@ -271,7 +263,7 @@ const BottomNavbar = ({ currentTab, onTabChange, onOpenWriter }) => (
   </nav>
 );
 
-const ProfilePage = ({ posts }) => {
+const ProfilePage = ({ posts, onToggleLike }) => {
   const myPosts = posts.filter(p => p.author === "나 (빌더)");
   const totalLikes = myPosts.reduce((acc, p) => acc + p.likes, 0);
 
@@ -303,7 +295,7 @@ const ProfilePage = ({ posts }) => {
       <h3 className="profile-posts-title">내가 쓴 게시글</h3>
       <div className="feed-container">
         {myPosts.length > 0 ? (
-          myPosts.map(post => <PostCard key={post.id} post={post} />)
+          myPosts.map(post => <PostCard key={post.id} post={post} onToggleLike={onToggleLike} />)
         ) : (
           <div style={{ textAlign: 'center', padding: '40px 0', color: '#636E72' }}>
             작성한 게시글이 없습니다.
@@ -315,7 +307,10 @@ const ProfilePage = ({ posts }) => {
 };
 
 function App() {
-  const [posts, setPosts] = useState(INITIAL_POSTS);
+  const [posts, setPosts] = useState(() => {
+    const saved = localStorage.getItem('vibe_posts');
+    return saved ? JSON.parse(saved) : INITIAL_POSTS;
+  });
   const [selectedCategory, setSelectedCategory] = useState('전체');
   const [currentTab, setCurrentTab] = useState('home');
   const [isWriting, setIsWriting] = useState(false);
@@ -323,6 +318,10 @@ function App() {
     const saved = localStorage.getItem('darkMode');
     return saved === 'true';
   });
+
+  useEffect(() => {
+    localStorage.setItem('vibe_posts', JSON.stringify(posts));
+  }, [posts]);
 
   useEffect(() => {
     if (darkMode) {
@@ -337,6 +336,17 @@ function App() {
 
   const handlePost = (newPost) => {
     setPosts([newPost, ...posts]);
+  };
+
+  const handleToggleLike = (postId) => {
+    setPosts(prev => prev.map(p => {
+      if (p.id === postId) {
+        const newLiked = !p.liked;
+        const newCount = newLiked ? p.likes + 1 : p.likes - 1;
+        return { ...p, liked: newLiked, likes: newCount };
+      }
+      return p;
+    }));
   };
 
   const filteredPosts = selectedCategory === '전체' 
@@ -360,12 +370,12 @@ function App() {
             />
             <div className="feed-container">
               {filteredPosts.map(post => (
-                <PostCard key={post.id} post={post} />
+                <PostCard key={post.id} post={post} onToggleLike={handleToggleLike} />
               ))}
             </div>
           </>
         ) : (
-          <ProfilePage posts={posts} />
+          <ProfilePage posts={posts} onToggleLike={handleToggleLike} />
         )}
       </main>
 
