@@ -15,6 +15,19 @@
   --nav-height: 64px;
   --spacing-md: 20px;
   --spacing-lg: 32px;
+  --navbar-bg: rgba(255, 255, 255, 0.88);
+}
+
+.dark {
+  --bg-main: #121212;
+  --bg-card: #1E1E1E;
+  --text-main: #F8F9FA;
+  --text-secondary: #A0AEC0;
+  --border-color: #2D3436;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.4);
+  --navbar-bg: rgba(18, 18, 18, 0.8);
+  --primary-light: rgba(255, 107, 107, 0.2);
 }
 
 * {
@@ -30,6 +43,7 @@ body {
   color: var(--text-main);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {

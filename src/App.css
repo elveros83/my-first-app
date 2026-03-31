@@ -18,7 +18,7 @@
   left: 0;
   right: 0;
   height: var(--nav-height);
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--navbar-bg);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -46,7 +46,26 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:hover {
+  background: var(--border-color);
+  transform: rotate(15deg);
 }
 
 .btn-post {
@@ -235,7 +254,7 @@
   left: 0;
   right: 0;
   height: 65px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--border-color);
   display: flex;
@@ -300,7 +319,8 @@
 .writing-modal {
   width: 100%;
   max-width: 600px;
-  background: white;
+  background: var(--bg-card);
+  color: var(--text-main);
   border-radius: 24px 24px 0 0;
   padding: 24px;
   animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
@@ -346,7 +366,7 @@
   padding: 14px 18px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
-  background: #fcfcfc;
+  background: var(--bg-card);
   font-size: 15px;
   outline: none;
   transition: all 0.2s ease;
@@ -354,7 +374,7 @@
 
 .input-field:focus {
   border-color: var(--primary);
-  background: white;
+  background: var(--bg-card);
   box-shadow: 0 0 0 4px var(--primary-light);
 }
 
@@ -392,7 +412,7 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
-  background: white;
+  background: var(--bg-card);
   transition: all 0.2s;
 }
 
@@ -426,7 +446,7 @@
 }
 
 .profile-header {
-  background: white;
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 32px;
   display: flex;

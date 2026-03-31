@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Heart, MessageCircle, Plus, Search, User, X, Home } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Heart, MessageCircle, Plus, Search, User, X, Home, Moon, Sun } from 'lucide-react';
 import './App.css';
 
 const INITIAL_POSTS = [
@@ -63,11 +63,14 @@ const INITIAL_POSTS = [
 const CATEGORIES = ['전체', '#오늘의배움', '#프로젝트진행', '#고민상담', '#자유'];
 const WRITE_CATEGORIES = ['#오늘의배움', '#프로젝트진행', '#고민상담', '#자유'];
 
-const Navbar = ({ onOpenWriter }) => (
+const Navbar = ({ onOpenWriter, darkMode, onToggleTheme }) => (
   <nav className="navbar">
     <div className="navbar-content">
       <div className="logo">VibeFeed</div>
       <div className="nav-actions">
+        <button className="theme-toggle" onClick={onToggleTheme}>
+          {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
         <button className="btn-post" onClick={onOpenWriter}>
           <Plus size={20} strokeWidth={2.5} />
         </button>
@@ -316,6 +319,21 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('전체');
   const [currentTab, setCurrentTab] = useState('home');
   const [isWriting, setIsWriting] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem('darkMode');
+    return saved === 'true';
+  });
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('darkMode', darkMode);
+  }, [darkMode]);
+
+  const toggleTheme = () => setDarkMode(!darkMode);
 
   const handlePost = (newPost) => {
     setPosts([newPost, ...posts]);
@@ -327,7 +345,11 @@ function App() {
 
   return (
     <div className="app-layout">
-      <Navbar onOpenWriter={() => setIsWriting(true)} />
+      <Navbar 
+        onOpenWriter={() => setIsWriting(true)} 
+        darkMode={darkMode}
+        onToggleTheme={toggleTheme}
+      />
       
       <main className="container">
         {currentTab === 'home' ? (
